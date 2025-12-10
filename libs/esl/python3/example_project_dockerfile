@@ -1,0 +1,16 @@
+# Example Dockerfile for a project using the ESL library
+FROM python:3.12-bookworm
+
+# Copy your application
+COPY . /app
+WORKDIR /app
+
+# Copy the pre-built ESL library
+COPY build_output/_ESL.so /usr/local/lib/python3.12/site-packages/
+COPY build_output/ESL.py /usr/local/lib/python3.12/site-packages/
+
+# Install your app dependencies
+RUN pip install -r requirements.txt
+
+# Your app can now import ESL
+CMD ["python", "your_app.py"]
